@@ -4,22 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seo Jin Hahn — HCI &amp; Human-Centered AI</title>
-  <meta name="description" content="Academic homepage of Seo Jin Hahn (한서진), undergraduate student in Industrial Engineering exploring Human-Computer Interaction (HCI), Human-Centered AI, and Data Science." />
+  <meta name="description" content="Personal academic website of Seo Jin Hahn (한서진), Industrial Engineering student exploring Human-Computer Interaction (HCI), Human-Centered AI, Ergonomics, and Data Science." />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM-friendly summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fcfcfd;
-      --surface: #ffffff;
-      --text: #1a202c;
-      --muted: #52606d;
-      --border: #e4e7eb;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --tag-bg: #f1f5f9;
-      --tag-text: #334155;
-      --max-w: 840px;
+      --primary: #ffc651;
+      --primary-wave: rgba(255, 198, 81, 0.57);
+      --primary-soft: rgba(255, 212, 125, 0.58);
+      --badge-bg: #ffeab0;
+      --badge-text: #4a3500;
+      --badge-border: #e3b54a;
+      --pill-bg: #ececec;
+      --pill-text: #2f2f2f;
+      --pill-border: #747474;
+      --text-strong: #000000;
+      --text-body: #212529;
+      --text-muted: #6c757d;
+      --star-gold: #f0a100;
+      --border-light: #d6d6d6;
+      --container-w: 900px;
     }
 
     * {
@@ -28,636 +34,1150 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: "Open Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #ffffff;
+      color: var(--text-body);
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     body[data-lang="ko"] {
       word-break: keep-all;
     }
 
+    body[data-lang="en"] [data-ko] { display: none !important; }
+    body[data-lang="ko"] [data-en] { display: none !important; }
+
+    h1, h2, h3, h4, .nav-brand {
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      color: var(--text-strong);
+    }
+
     a {
-      color: var(--accent);
+      color: inherit;
       text-decoration: none;
-      transition: opacity 0.15s ease;
     }
 
-    a:hover {
-      text-decoration: underline;
-      opacity: 0.85;
+    /* Animated wave header (DaEun Choi inspired) */
+    .wave-header {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      overflow: hidden;
+      margin-bottom: 18px;
     }
 
-    .container {
-      max-width: var(--max-w);
+    #waveCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .nav-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: var(--container-w);
+      width: 92%;
       margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-
-    /* Navigation */
-    nav {
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding-bottom: 22px;
-      margin-bottom: 40px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
       flex-wrap: wrap;
     }
 
     .nav-brand {
-      font-weight: 600;
-      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
       letter-spacing: -0.01em;
+    }
+
+    .nav-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd87a 0%, #ffc651 100%);
+      border: 1.8px solid #2f2f2f;
+      box-shadow: 1.5px 1.5px 0 0 #2f2f2f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #2f2f2f;
+      flex-shrink: 0;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.92rem;
       font-weight: 500;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
-      text-decoration: none;
+    .nav-links a {
+      color: #212529;
+      position: relative;
+      padding-bottom: 2px;
     }
 
-    /* Language Toggle */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #2f2f2f;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Tactile EN / KR Switcher */
     .lang-toggle {
       display: inline-flex;
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1.5px solid var(--pill-border);
+      box-shadow: 1.5px 1.5px 0 0 var(--pill-border);
       border-radius: 999px;
       padding: 2px;
-      background: var(--surface);
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.8rem;
+      color: #555555;
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .lang-btn.active {
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--primary);
+      color: #2f2f2f;
     }
 
-    /* Language visibility */
-    body[data-lang="en"] [data-ko] { display: none !important; }
-    body[data-lang="ko"] [data-en] { display: none !important; }
-
-    /* Hero */
-    header {
-      margin-bottom: 48px;
+    /* Main Container */
+    .custom-container {
+      max-width: var(--container-w);
+      width: 92%;
+      margin: 0 auto;
+      padding-bottom: 56px;
     }
 
-    h1 {
-      font-family: "Source Serif 4", "Noto Sans KR", Georgia, serif;
-      font-size: 2.3rem;
+    /* Animated golden bottom-fill link */
+    .custom-link {
+      color: var(--text-strong);
+      font-weight: 600;
+      background-image: linear-gradient(transparent 62%, var(--primary-soft) 62%);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      padding: 0 2px;
+      transition: background-image 0.18s ease, background-color 0.18s ease;
+    }
+
+    .custom-link:hover {
+      background-color: var(--primary-soft);
+      border-radius: 3px;
+    }
+
+    /* Wavy highlight underline */
+    .self-highlight {
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 10px;
+      color: var(--text-strong);
+      text-decoration: underline wavy var(--primary);
+      text-decoration-thickness: 1.8px;
+      text-underline-offset: 3px;
     }
 
-    .subtitle {
-      font-size: 1.04rem;
-      color: var(--muted);
-      margin-bottom: 18px;
+    /* Hero / About (#about) */
+    .hero {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 44px;
+      align-items: start;
+      margin-bottom: 56px;
     }
 
-    .bio {
-      font-size: 0.99rem;
-      color: var(--text);
-      margin-bottom: 22px;
-    }
-
-    .pill-links {
+    .hero-left {
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Rounded square profile visual (replace inner SVG with <img src="./profile.jpg"> anytime) */
+    .profile-card {
+      width: 225px;
+      height: 225px;
+      border-radius: 14px;
+      border: 1.5px solid #2f2f2f;
+      box-shadow: 4px 4px 0 0 #ffc651;
+      background: linear-gradient(150deg, #fffdf5 0%, #fff4d1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-monogram {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #2f2f2f;
+      box-shadow: 2.5px 2.5px 0 0 #2f2f2f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Poppins", sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #2f2f2f;
+      margin-bottom: 12px;
+    }
+
+    .profile-caption {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4a3500;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-subcaption {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tactile 3D-shadow icon buttons */
+    .icon-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1.25px solid var(--pill-border);
+      box-shadow: 1.5px 1.5px 0 0 var(--pill-border);
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .icon-btn.accent {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-color: var(--badge-border);
+      box-shadow: 1.5px 1.5px 0 0 var(--badge-border);
+    }
+
+    .icon-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 3px 3px 0 0 var(--pill-border);
+    }
+
+    .icon-btn.accent:hover {
+      box-shadow: 3px 3px 0 0 var(--badge-border);
+    }
+
+    .hero-right h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .pill-link {
+    .wave-sticker {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--badge-bg);
+      border: 1.5px solid #2f2f2f;
+      box-shadow: 2px 2px 0 0 #2f2f2f;
+      font-size: 1.15rem;
+      transform: rotate(-7deg);
+      transition: transform 0.2s ease;
+      cursor: default;
+      user-select: none;
+    }
+
+    .wave-sticker:hover {
+      transform: rotate(10deg) scale(1.08);
+    }
+
+    .name-meta {
       font-size: 0.88rem;
-      font-weight: 500;
-      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .pill-link.primary {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .pill-link:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      text-decoration: none;
-      opacity: 1;
-    }
-
-    /* Sections */
-    section {
-      margin-bottom: 44px;
-    }
-
-    h2 {
-      font-family: "Source Serif 4", "Noto Sans KR", Georgia, serif;
-      font-size: 1.42rem;
-      font-weight: 700;
+      color: var(--text-muted);
       margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .interests-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
+    .bio-p {
+      font-size: 0.96rem;
+      margin-bottom: 13px;
+      color: var(--text-body);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .item-title {
-      font-size: 1.01rem;
-      font-weight: 600;
-    }
-
-    .item-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .item-desc {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .item-desc:last-child {
+    .bio-p:last-child {
       margin-bottom: 0;
     }
 
-    .tags {
+    /* Section Headers */
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-head {
       display: flex;
-      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 3px 9px;
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #333333;
+      margin: 22px 0 8px;
+    }
+
+    /* Filter toggle switch (DaEun Choi First-author switch inspired) */
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1.25px solid var(--pill-border);
+      box-shadow: 1.5px 1.5px 0 0 var(--pill-border);
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #555555;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 2.5px 2.5px 0 0 var(--pill-border);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #2f2f2f;
+      border-color: #2f2f2f;
+      box-shadow: 1.5px 1.5px 0 0 #2f2f2f;
+    }
+
+    .switch-dot {
+      width: 26px;
+      height: 14px;
+      border-radius: 999px;
+      background: #bdbdbd;
+      position: relative;
+      transition: background-color 0.18s ease;
+    }
+
+    .switch-dot::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s ease;
+    }
+
+    .filter-pill.active .switch-dot {
+      background: #2f2f2f;
+    }
+
+    .filter-pill.active .switch-dot::after {
+      transform: translateX(12px);
+    }
+
+    /* Entry Rows (.pub-entry style) */
+    .pub-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 0.5px solid #cccccc;
+      transition: opacity 0.22s ease;
+    }
+
+    .pub-entry.dimmed {
+      opacity: 0.34;
+    }
+
+    .pub-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pub-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 9px;
       border-radius: 6px;
-      background: var(--tag-bg);
-      color: var(--tag-text);
+      margin-bottom: 6px;
     }
 
-    .compact-list {
-      list-style: none;
+    .pub-title {
+      font-family: "Open Sans", "Noto Sans KR", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-bottom: 4px;
+      line-height: 1.42;
+    }
+
+    .pub-detail {
+      font-size: 0.89rem;
+      color: #444444;
+      margin-bottom: 9px;
+      line-height: 1.6;
+    }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+      box-shadow: 1.5px 1.5px 0 0 var(--pill-border);
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pub-pill.gold {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-color: var(--badge-border);
+      box-shadow: 1.5px 1.5px 0 0 var(--badge-border);
+    }
+
+    a.pub-pill:hover {
+      transform: translate(-1.2px, -1.2px);
+      box-shadow: 2.8px 2.8px 0 0 var(--pill-border);
+    }
+
+    a.pub-pill.gold:hover {
+      box-shadow: 2.8px 2.8px 0 0 var(--badge-border);
+    }
+
+    .pub-side {
+      width: 145px;
+      flex-shrink: 0;
+      text-align: right;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .compact-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.94rem;
-      padding: 10px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      align-items: flex-end;
       gap: 8px;
     }
 
-    @media (max-width: 640px) {
-      .container {
-        padding: 28px 18px 56px;
+    .pub-venue {
+      font-family: "Poppins", "Noto Sans KR", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #333333;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pub-subvenue {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: -4px;
+    }
+
+    .pub-sticker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1.5px solid #2f2f2f;
+      box-shadow: 2px 2px 0 0 #ffc651;
+      font-size: 1rem;
+      transform: rotate(-6deg);
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .pub-entry:nth-child(even) .pub-sticker {
+      transform: rotate(6deg);
+    }
+
+    .pub-entry:hover .pub-sticker {
+      transform: rotate(0deg) scale(1.06);
+    }
+
+    /* 3-Column Services / Honors / Skills Grid (DaEun Choi Academic Services inspired) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .service-col h4 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.89rem;
+    }
+
+    .service-list li {
+      line-height: 1.5;
+    }
+
+    .service-year {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.83rem;
+      margin-left: 4px;
+    }
+
+    .star-note {
+      color: var(--star-gold);
+      font-weight: 600;
+    }
+
+    .service-legend {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Warm Translucent Footer (DaEun Choi inspired) */
+    footer {
+      width: 100%;
+      background: var(--primary-wave);
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: var(--container-w);
+      width: 92%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: #2f2f2f;
+    }
+
+    .footer-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
       }
-      h1 {
-        font-size: 1.85rem;
-      }
-      nav {
+      .hero-left {
         align-items: flex-start;
+      }
+      .icon-row {
+        justify-content: flex-start;
+      }
+      .pub-entry {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pub-side {
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+      .footer-right {
+        text-align: center;
       }
     }
   </style>
 </head>
 <body data-lang="en">
-  <div class="container">
-    <nav>
-      <span class="nav-brand">
+  <!-- Wave Header + Navigation -->
+  <div class="wave-header">
+    <canvas id="waveCanvas" aria-hidden="true"></canvas>
+    <nav class="nav-wrap">
+      <a class="nav-brand" href="#about">
+        <span class="nav-avatar">SJ</span>
         <span data-en>Seo Jin Hahn</span>
-        <span data-ko>한서진 (Seo Jin Hahn)</span>
-      </span>
+        <span data-ko>한서진</span>
+      </a>
       <div class="nav-right">
         <div class="nav-links">
-          <a href="#research"><span data-en>Research</span><span data-ko>연구 관심</span></a>
+          <a href="#about"><span data-en>About</span><span data-ko>소개</span></a>
           <a href="#projects"><span data-en>Projects</span><span data-ko>프로젝트</span></a>
-          <a href="#experience"><span data-en>Experience</span><span data-ko>경력·수상</span></a>
-          <a href="#education"><span data-en>Education</span><span data-ko>학력</span></a>
-          <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>
+          <a href="#experience"><span data-en>Experience</span><span data-ko>경력·학력</span></a>
+          <a href="#awards"><span data-en>Honors &amp; Skills</span><span data-ko>수상·역량</span></a>
         </div>
-        <div class="lang-toggle" role="group" aria-label="Language switch">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
           <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btn-ko" onclick="setLang('ko')">한국어</button>
         </div>
       </div>
     </nav>
+  </div>
 
-    <!-- Header / About -->
-    <header>
-      <h1>
-        <span data-en>Seo Jin Hahn</span>
-        <span data-ko>한서진 <span style="font-size: 1.25rem; font-weight: 500; color: var(--muted);">Seo Jin Hahn</span></span>
-      </h1>
-      <p class="subtitle">
-        <span data-en>Undergraduate Student in Industrial Engineering · University of Suwon, South Korea</span>
-        <span data-ko>수원대학교 산업공학과 학부생 · 대한민국</span>
-      </p>
-      <p class="bio" data-en>
-        I am an undergraduate student in the Department of Industrial Engineering at the University of Suwon.
-        My research interests lie at the intersection of <strong>Human-Computer Interaction (HCI)</strong>,
-        <strong>Human-Centered AI</strong>, <strong>Ergonomics</strong>, and <strong>Data Science</strong>.
-        Building on an interdisciplinary background in empirical life-science field research and quantitative
-        engineering modeling, I am interested in how interactive systems and AI agents can augment human
-        performance, trust, and everyday workflows.
-      </p>
-      <p class="bio" data-ko>
-        수원대학교 산업공학과에서 학부 과정을 밟고 있으며, <strong>인간-컴퓨터 상호작용(HCI)</strong>,
-        <strong>인간 중심 인공지능(Human-Centered AI)</strong>, <strong>인간공학</strong>, 그리고 <strong>데이터사이언스</strong>의 교차점을 탐구하고 있습니다.
-        생명과학 학부연구생으로서의 실증적 현장 조사 경험과 산업공학의 정량적 모델링·통계·프로토타이핑 역량을 결합해,
-        인터랙티브 시스템과 AI 에이전트가 실제 인간의 수행도·신뢰·일상 업무를 어떻게 확장할 수 있는지 연구하고자 합니다.
-      </p>
+  <main class="custom-container">
+    <!-- Hero / About -->
+    <section id="about" class="hero">
+      <div class="hero-left">
+        <!-- Tip: Replace the inner monogram with <img src="./profile.jpg" alt="Seo Jin Hahn" /> when you upload a photo -->
+        <div class="profile-card">
+          <div class="profile-monogram">SJ</div>
+          <div class="profile-caption">HCI · Human-Centered AI</div>
+          <div class="profile-subcaption">University of Suwon</div>
+        </div>
 
-      <div class="pill-links">
-        <a class="pill-link primary" href="./CV.pdf" target="_blank" rel="noopener">
-          <span data-en>Curriculum Vitae (PDF)</span>
-          <span data-ko>이력서 · CV (PDF)</span>
-        </a>
-        <a class="pill-link" href="mailto:hanseojin129@gmail.com">
-          <span data-en>Email: hanseojin129@gmail.com</span>
-          <span data-ko>이메일: hanseojin129@gmail.com</span>
-        </a>
-        <a class="pill-link" href="https://github.com/hanseojin1" target="_blank" rel="noopener">GitHub (@hanseojin1)</a>
+        <div class="icon-row">
+          <a class="icon-btn accent" href="./CV.pdf" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)">
+            <span>CV</span>
+          </a>
+          <a class="icon-btn" href="mailto:hanseojin129@gmail.com" title="Email: hanseojin129@gmail.com">
+            <span data-en>Email</span><span data-ko>메일</span>
+          </a>
+          <a class="icon-btn" href="https://github.com/hanseojin1" target="_blank" rel="noopener" title="GitHub">
+            <span>GitHub</span>
+          </a>
+          <a class="icon-btn" href="./llms.txt" target="_blank" rel="noopener" title="LLM-friendly summary">
+            <span>llms.txt</span>
+          </a>
+        </div>
       </div>
-    </header>
 
-    <!-- Research Interests -->
-    <section id="research">
-      <h2>
-        <span data-en>Research Interests</span>
-        <span data-ko>연구 관심 분야</span>
-      </h2>
-      <div class="interests-grid">
-        <div class="card">
-          <h3><span data-en>Human-Centered AI</span><span data-ko>인간 중심 인공지능 (Human-Centered AI)</span></h3>
-          <p data-en>Human-AI collaboration, calibration of trust and control, and interactive AI tools grounded in real user workflows.</p>
-          <p data-ko>인간-AI 협업 구조, 사용자의 신뢰와 제어권 균형, 실제 현장 맥락에 뿌리를 둔 인터랙티브 AI 도구 설계.</p>
-        </div>
-        <div class="card">
-          <h3><span data-en>HCI &amp; Spatial Interaction</span><span data-ko>HCI 및 공간 인터랙션</span></h3>
-          <p data-en>Usability evaluation, controlled user studies, and interface design across everyday digital and XR/physical environments.</p>
-          <p data-ko>통제 사용자 실험 설계, 사용성 평가, 그리고 일상 디지털 및 XR·물리적 에이전트 환경의 인터페이스 연구.</p>
-        </div>
-        <div class="card">
-          <h3><span data-en>Quantitative Modeling &amp; Ergonomics</span><span data-ko>정량 모델링 및 인간공학</span></h3>
-          <p data-en>Applied statistics, cognitive/physical workload analysis, discrete-event simulation, and optimization modeling.</p>
-          <p data-ko>응용 공업통계, 작업자의 인지·신체 부하 분석, 이산사건 시뮬레이션 및 최적화 모형 기반의 시스템 평가.</p>
-        </div>
+      <div class="hero-right">
+        <h1>
+          <span data-en>Hi, I'm Seo Jin Hahn!</span>
+          <span data-ko>안녕하세요, 한서진입니다!</span>
+          <span class="wave-sticker" title="Hello!">👋</span>
+        </h1>
+        <p class="name-meta">
+          <span data-en>han-seo-jin · B.S. Student in Industrial Engineering, University of Suwon · hanseojin129@gmail.com</span>
+          <span data-ko>Seo Jin Hahn · 수원대학교 산업공학과 학부생 · hanseojin129@gmail.com</span>
+        </p>
+
+        <p class="bio-p" data-en>
+          I am an undergraduate student in the Department of Industrial Engineering at the
+          <a class="custom-link" href="#experience">University of Suwon</a> (GPA 4.17/4.50).
+          My research explores <strong>Human-Computer Interaction (HCI)</strong>, <strong>Human-Centered AI</strong>,
+          <strong>Ergonomics</strong>, and <strong>Data Science</strong>—specifically how interactive systems and AI tools
+          can support human performance, trust, and real-world workflows.
+        </p>
+        <p class="bio-p" data-en>
+          Before transferring into Industrial Engineering, I studied Life Sciences at Woosuk University (GPA 4.37/4.50) and
+          spent 1.5 years as an undergraduate research assistant at the
+          <a class="custom-link" href="#experience">Cnidaria Bioresources Bank of Korea</a>.
+          Feel free to explore my <a class="custom-link" href="./CV.pdf" target="_blank" rel="noopener">CV</a>,
+          browse my <a class="custom-link" href="https://github.com/hanseojin1" target="_blank" rel="noopener">GitHub</a>,
+          or reach out via <a class="custom-link" href="mailto:hanseojin129@gmail.com">hanseojin129@gmail.com</a>!
+        </p>
+
+        <p class="bio-p" data-ko>
+          <a class="custom-link" href="#experience">수원대학교 산업공학과</a>에서 학부 과정을 밟고 있습니다 (평점 4.17/4.50).
+          <strong>인간-컴퓨터 상호작용(HCI)</strong>, <strong>인간 중심 인공지능(Human-Centered AI)</strong>,
+          <strong>인간공학</strong>, <strong>데이터사이언스</strong>의 교차점에서 인터랙티브 시스템과 AI가 실제 사용자의
+          수행도·신뢰·현장 업무를 어떻게 확장할 수 있는지 탐구하고 있습니다.
+        </p>
+        <p class="bio-p" data-ko>
+          산업공학 편입 전에는 우석대학교에서 생명과학을 수학(평점 4.37/4.50)하며 1년 6개월간
+          <a class="custom-link" href="#experience">한국자포동물자원기탁등록보존기관</a> 학부 연구보조원으로 현장 조사와
+          표본 데이터베이스 연구를 수행했습니다. 자세한 경력은
+          <a class="custom-link" href="./CV.pdf" target="_blank" rel="noopener">영문 CV</a>와
+          <a class="custom-link" href="https://github.com/hanseojin1" target="_blank" rel="noopener">GitHub</a>에서
+          확인하실 수 있으며, 연락은 <a class="custom-link" href="mailto:hanseojin129@gmail.com">hanseojin129@gmail.com</a>으로
+          부탁드립니다.
+        </p>
       </div>
     </section>
 
     <!-- Selected Projects & Technical Work -->
     <section id="projects">
-      <h2>
-        <span data-en>Selected Projects &amp; Technical Work</span>
-        <span data-ko>주요 프로젝트 및 기술 활동</span>
-      </h2>
-      <div class="item-list">
-        <article class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Handwriting Image Classification Experiment</span>
-              <span data-ko>손글씨 이미지 분류 실험</span>
-            </span>
-            <span class="item-meta">
-              <span data-en>2026 · Machine Learning Project</span>
-              <span data-ko>2026 · 머신러닝 프로젝트</span>
-            </span>
-          </div>
-          <p class="item-desc" data-en>
-            Designed and evaluated a Python-based handwritten character classification pipeline, comparing preprocessing choices, model generalization, and error patterns.
-          </p>
-          <p class="item-desc" data-ko>
-            Python 기반 손글씨 분류 실험 파이프라인을 구성하고 전처리 조건, 모델 일반화 성능 및 오분류 패턴을 정량 비교했습니다.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Data Analysis</span>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Flask &amp; MySQL Full-Stack Web Application</span>
-              <span data-ko>Flask &amp; MySQL 웹 애플리케이션 구축</span>
-            </span>
-            <span class="item-meta">
-              <span data-en>2026 · Computer Programming (A+)</span>
-              <span data-ko>2026 · 컴퓨터프로그래밍1 (A+)</span>
-            </span>
-          </div>
-          <p class="item-desc" data-en>
-            Built a relational database-backed web application using Python Flask and MySQL, covering schema design, CRUD routing, and user-facing form workflows.
-          </p>
-          <p class="item-desc" data-ko>
-            Python Flask와 MySQL 관계형 데이터베이스를 연동해 스키마 설계, CRUD 라우팅, 사용자 입력 흐름까지 갖춘 웹 프로토타입을 구현했습니다.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Flask</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Web Prototyping</span>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Queueing Simulation &amp; Operations Research Modeling</span>
-              <span data-ko>대기행렬 시뮬레이션 및 경영공학 최적화 모델링</span>
-            </span>
-            <span class="item-meta">
-              <span data-en>2026 · Computer Simulation (A+) &amp; Management Engineering</span>
-              <span data-ko>2026 · 컴퓨터시뮬레이션 (A+) · 경영공학</span>
-            </span>
-          </div>
-          <p class="item-desc" data-en>
-            Modeled pharmacy service queues in Arena to diagnose waiting-time bottlenecks, alongside linear/integer programming models for production planning, network flow, and critical-path scheduling.
-          </p>
-          <p class="item-desc" data-ko>
-            Arena로 약국 대기행렬 시스템을 모델링해 병목 구간을 분석하고, 선형·정수계획법을 활용해 생산계획, 네트워크 환적, 주공정경로(CPM) 최적화 모형을 수립했습니다.
-          </p>
-          <div class="tags">
-            <span class="tag">Arena Simulation</span>
-            <span class="tag">Optimization (LP/IP)</span>
-            <span class="tag">Systems Analysis</span>
-          </div>
-        </article>
-
-        <article class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Save the Bees: Climate Change Conservation Project</span>
-              <span data-ko>Save the Bees: 기후변화 대응 밀원식물·수분곤충 보전 프로젝트</span>
-            </span>
-            <span class="item-meta">
-              <span data-en>Jun 2020 – Dec 2021 · Woosuk University</span>
-              <span data-ko>2020.06 – 2021.12 · 우석대학교</span>
-            </span>
-          </div>
-          <p class="item-desc" data-en>
-            Conducted an environmental conservation project supporting pollinating insects and presented outcomes at the 3rd Forum on the Outcomes of Major-Related Extracurricular Programs (Feb 2021).
-          </p>
-          <p class="item-desc" data-ko>
-            수분곤충 서식 환경 보전을 주제로 장기 프로젝트를 수행하고, 제3회 전공연계 비교과 프로그램 성과 공유 포럼(2021.02)에서 학생 발표자로 결과를 공유했습니다.
-          </p>
-          <div class="tags">
-            <span class="tag">Field Project</span>
-            <span class="tag">Presentation</span>
-            <span class="tag">Team Collaboration</span>
-          </div>
-        </article>
+      <div class="section-head">
+        <h2>
+          <span data-en>Selected Projects</span>
+          <span data-ko>주요 프로젝트</span>
+        </h2>
+        <button type="button" class="filter-pill" id="engFilterBtn" onclick="toggleEngFilter()" aria-pressed="false">
+          <span class="switch-dot" aria-hidden="true"></span>
+          <span data-en>Engineering &amp; AI only</span>
+          <span data-ko>공학 · AI 프로젝트만</span>
+        </button>
       </div>
+
+      <article class="pub-entry" data-category="eng">
+        <div class="pub-main">
+          <span class="pub-badge"><span data-en>Machine Learning Project</span><span data-ko>머신러닝 프로젝트</span></span>
+          <div class="pub-title">
+            <span data-en>Handwriting Image Classification Experiment</span>
+            <span data-ko>손글씨 이미지 분류 실험</span>
+          </div>
+          <p class="pub-detail" data-en>
+            <span class="self-highlight">Seo Jin Hahn</span> · Implemented a Python machine learning classification pipeline
+            comparing preprocessing choices, model generalization, and error patterns across handwritten inputs.
+          </p>
+          <p class="pub-detail" data-ko>
+            <span class="self-highlight">한서진</span> · Python 기반 손글씨 이미지 분류 파이프라인을 구축하고 전처리 조건,
+            모델 일반화 성능 및 오분류 패턴을 정량적으로 비교·분석했습니다.
+          </p>
+          <div class="pub-links">
+            <span class="pub-pill gold">Python</span>
+            <span class="pub-pill">Machine Learning</span>
+            <span class="pub-pill">Error Analysis</span>
+            <a class="pub-pill" href="https://github.com/hanseojin1" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">2026</div>
+          <div class="pub-subvenue">Suwon IE</div>
+          <span class="pub-sticker" aria-hidden="true">✍️</span>
+        </div>
+      </article>
+
+      <article class="pub-entry" data-category="eng">
+        <div class="pub-main">
+          <span class="pub-badge"><span data-en>Coursework · A+</span><span data-ko>전공과목 · A+</span></span>
+          <div class="pub-title">
+            <span data-en>Flask &amp; MySQL Full-Stack Web Application</span>
+            <span data-ko>Flask &amp; MySQL 웹 애플리케이션 프로토타입</span>
+          </div>
+          <p class="pub-detail" data-en>
+            <span class="self-highlight">Seo Jin Hahn</span> · Built a relational database-backed web application using
+            Python Flask and MySQL, covering schema design, CRUD routing, and interactive user form workflows.
+          </p>
+          <p class="pub-detail" data-ko>
+            <span class="self-highlight">한서진</span> · Python Flask와 MySQL 관계형 데이터베이스를 연동해 스키마 설계,
+            CRUD 라우팅, 사용자 입력 흐름까지 갖춘 웹 프로토타입을 구현했습니다 (컴퓨터프로그래밍1, A+).
+          </p>
+          <div class="pub-links">
+            <span class="pub-pill gold">Flask · MySQL</span>
+            <span class="pub-pill">Web Prototyping</span>
+            <span class="pub-pill">SQL</span>
+          </div>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">2026</div>
+          <div class="pub-subvenue">Comp. Prog. 1</div>
+          <span class="pub-sticker" aria-hidden="true">🌐</span>
+        </div>
+      </article>
+
+      <article class="pub-entry" data-category="eng">
+        <div class="pub-main">
+          <span class="pub-badge"><span data-en>Simulation A+ · Operations Research</span><span data-ko>시뮬레이션 A+ · 경영공학</span></span>
+          <div class="pub-title">
+            <span data-en>Queueing Simulation &amp; Operations Research Modeling</span>
+            <span data-ko>대기행렬 시뮬레이션 및 최적화 모형 수립</span>
+          </div>
+          <p class="pub-detail" data-en>
+            <span class="self-highlight">Seo Jin Hahn</span> · Modeled pharmacy service queues in Arena to diagnose waiting-time
+            bottlenecks, alongside linear/integer programming models for production planning, network flow, and CPM scheduling.
+          </p>
+          <p class="pub-detail" data-ko>
+            <span class="self-highlight">한서진</span> · Arena 이산사건 시뮬레이션으로 약국 대기행렬 병목 구간을 진단하고,
+            선형·정수계획법을 적용해 생산계획·네트워크 환적·주공정경로(CPM) 최적화 모형을 수립했습니다.
+          </p>
+          <div class="pub-links">
+            <span class="pub-pill gold">Arena Simulation</span>
+            <span class="pub-pill">LP / IP Optimization</span>
+            <span class="pub-pill">CPM</span>
+          </div>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">2026</div>
+          <div class="pub-subvenue">Simulation · OR</div>
+          <span class="pub-sticker" aria-hidden="true">📊</span>
+        </div>
+      </article>
+
+      <article class="pub-entry" data-category="bio">
+        <div class="pub-main">
+          <span class="pub-badge"><span data-en>Forum Presentation</span><span data-ko>성과 포럼 발표</span></span>
+          <div class="pub-title">
+            <span data-en>Save the Bees: Climate Change Conservation Project</span>
+            <span data-ko>Save the Bees: 기후변화 대응 수분곤충 보전 프로젝트</span>
+          </div>
+          <p class="pub-detail" data-en>
+            <span class="self-highlight">Seo Jin Hahn</span> (Advisor: Prof. Sung-jin Hwang) · Environmental conservation project
+            supporting pollinating insects; presented outcomes as Student Presenter at the 3rd Major-Related Extracurricular Forum.
+          </p>
+          <p class="pub-detail" data-ko>
+            <span class="self-highlight">한서진</span> (지도: 황성진 교수님) · 밀원식물 및 수분곤충 서식 환경 보전 프로젝트를 수행하고,
+            제3회 전공연계 비교과 프로그램 성과 공유 포럼(2021.02)에서 학생 발표자로 결과를 공유했습니다.
+          </p>
+          <div class="pub-links">
+            <span class="pub-pill gold">Student Presenter</span>
+            <span class="pub-pill">Field Project</span>
+            <a class="pub-pill" href="./CV.pdf" target="_blank" rel="noopener">CV</a>
+          </div>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">2020 – 2021</div>
+          <div class="pub-subvenue">Woosuk Univ.</div>
+          <span class="pub-sticker" aria-hidden="true">🐝</span>
+        </div>
+      </article>
     </section>
 
-    <!-- Research, Teaching & Honors -->
+    <!-- Research, Teaching & Education -->
     <section id="experience">
-      <h2>
-        <span data-en>Research, Teaching &amp; Honors</span>
-        <span data-ko>연구 · 교육 · 수상 경력</span>
-      </h2>
-      <div class="item-list" style="margin-bottom: 14px;">
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Cnidaria Bioresources Bank of Korea — Undergraduate Research Assistant</span>
-              <span data-ko>한국자포동물자원기탁등록보존기관(우석대) — 학부 연구보조원</span>
-            </span>
-            <span class="item-meta">Jul 2020 – Dec 2021</span>
-          </div>
-          <p class="item-desc" data-en>
-            Advisor: Prof. Sung-jin Hwang (Woosuk University). Participated in national marine bioresource collection, intertidal field surveys, specimen preservation, and database documentation over 1.5 years.
-          </p>
-          <p class="item-desc" data-ko>
-            지도교수: 황성진 교수님(우석대학교). 1년 6개월간 해양 생물자원 채집, 조간대 현장 조사, 표본 보존 및 생물자원 데이터베이스 구축 연구에 참여했습니다.
-          </p>
-        </div>
-
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Seojeon High School Science Camp — Teaching Assistant</span>
-              <span data-ko>서전고등학교 과학 캠프 — 교육 조교 (TA)</span>
-            </span>
-            <span class="item-meta">Aug 2021 &amp; Dec 2021</span>
-          </div>
-          <p class="item-desc" data-en>
-            <em>DNA Barcoding: Insect Species Identification Using Genetic Information.</em> Assisted high school students with insect specimen collection, DNA extraction, and PCR lab procedures.
-          </p>
-          <p class="item-desc" data-ko>
-            유전 정보를 활용한 곤충 종 동정(DNA 바코딩) 캠프에서 고등학생 대상 표본 채집, DNA 추출 및 PCR 실험 실습을 지도·보조했습니다.
-          </p>
-        </div>
+      <div class="section-head">
+        <h2>
+          <span data-en>Experience &amp; Education</span>
+          <span data-ko>연구 · 교육 · 학력</span>
+        </h2>
       </div>
 
-      <ul class="compact-list">
-        <li>
-          <span>
-            <strong data-en>Grand Prize</strong><strong data-ko>대상</strong>
-            <span data-en> · Major-Related Extracurricular Program Experience Essay Competition, Woosuk University</span>
-            <span data-ko> · 전공연계 비교과 프로그램 체험 수기 공모전 (우석대학교)</span>
-          </span>
-          <span class="item-meta">Sep 2021</span>
-        </li>
-        <li>
-          <span>
-            <strong data-en>Grand Prize</strong><strong data-ko>대상</strong>
-            <span data-en> · Self-Directed Learning Method Competition, Woosuk University</span>
-            <span data-ko> · 자기주도학습법 경진대회 (우석대학교)</span>
-          </span>
-          <span class="item-meta">Jul 2021</span>
-        </li>
-        <li>
-          <span>
-            <strong data-en>Student Presenter</strong><strong data-ko>학생 발표자</strong>
-            <span data-en> · 3rd Forum on the Outcomes of Major-Related Extracurricular Programs, Woosuk University</span>
-            <span data-ko> · 제3회 전공연계 비교과 프로그램 성과 공유 포럼 (우석대학교)</span>
-          </span>
-          <span class="item-meta">Feb 2021</span>
-        </li>
-      </ul>
-    </section>
+      <h3><span data-en>Research &amp; Teaching</span><span data-ko>연구 및 교육 경력</span></h3>
 
-    <!-- Education & Military Service -->
-    <section id="education">
-      <h2>
-        <span data-en>Education &amp; Service</span>
-        <span data-ko>학력 및 병역</span>
-      </h2>
-      <div class="item-list">
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>University of Suwon — B.S. in Industrial Engineering</span>
-              <span data-ko>수원대학교 — 산업공학과 학사 과정 (편입)</span>
-            </span>
-            <span class="item-meta">Mar 2026 – Present</span>
+      <article class="pub-entry">
+        <div class="pub-main">
+          <div class="pub-title">
+            <span data-en>Undergraduate Research Assistant — Cnidaria Bioresources Bank of Korea</span>
+            <span data-ko>학부 연구보조원 — 한국자포동물자원기탁등록보존기관</span>
           </div>
-          <p class="item-desc" data-en>
-            Hwaseong, Republic of Korea · GPA: <strong>4.17 / 4.50</strong>. Focusing on HCI, ergonomics, applied industrial statistics, operations research, and software prototyping.
+          <p class="pub-detail" data-en>
+            Advisor: Prof. Sung-jin Hwang (Woosuk University) · Participated in a 1.5-year national marine bioresource
+            collection, intertidal ecological field survey, specimen preservation, and MBRIS database curation project.
           </p>
-          <p class="item-desc" data-ko>
+          <p class="pub-detail" data-ko>
+            지도교수: 황성진 교수님 (우석대학교) · 1년 6개월간 국가 해양생물자원 채집, 조간대 생태 현장 조사,
+            표본 보존 및 생물자원 데이터베이스 구축 연구를 수행했습니다.
+          </p>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">Jul 2020 – Dec 2021</div>
+          <div class="pub-subvenue">Jincheon, KR</div>
+        </div>
+      </article>
+
+      <article class="pub-entry">
+        <div class="pub-main">
+          <div class="pub-title">
+            <span data-en>Teaching Assistant — Seojeon High School Science Camp</span>
+            <span data-ko>교육 조교 (TA) — 서전고등학교 과학 캠프</span>
+          </div>
+          <p class="pub-detail" data-en>
+            <em>DNA Barcoding: Insect Species Identification Using Genetic Information</em> · Guided high school students
+            through insect specimen collection, DNA extraction, and PCR lab procedures.
+          </p>
+          <p class="pub-detail" data-ko>
+            유전 정보를 활용한 곤충 종 동정(DNA 바코딩) 캠프에서 표본 채집, DNA 추출 및 PCR 실험 실습을 지도·보조했습니다.
+          </p>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">Aug &amp; Dec 2021</div>
+          <div class="pub-subvenue">Republic of Korea</div>
+        </div>
+      </article>
+
+      <h3><span data-en>Education</span><span data-ko>학력</span></h3>
+
+      <article class="pub-entry">
+        <div class="pub-main">
+          <div class="pub-title">
+            <span data-en>University of Suwon — B.S. in Industrial Engineering (Transfer Student)</span>
+            <span data-ko>수원대학교 — 산업공학과 학사 과정 (편입)</span>
+          </div>
+          <p class="pub-detail" data-en>
+            GPA: <strong>4.17 / 4.50</strong> · Focus on HCI, ergonomics, applied industrial statistics, optimization, and software prototyping.
+          </p>
+          <p class="pub-detail" data-ko>
             평점 <strong>4.17 / 4.50</strong> · HCI, 인간공학, 공업통계, 최적화·시뮬레이션 및 소프트웨어 프로토타이핑 중심 수학 중.
           </p>
         </div>
+        <div class="pub-side">
+          <div class="pub-venue">Mar 2026 – Present</div>
+          <div class="pub-subvenue">Hwaseong, KR</div>
+        </div>
+      </article>
 
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Woosuk University — Undergraduate Coursework in Life Sciences</span>
-              <span data-ko>우석대학교 — 생명과학 학부 과정 수학</span>
-            </span>
-            <span class="item-meta">Mar 2020 – Feb 2026</span>
+      <article class="pub-entry">
+        <div class="pub-main">
+          <div class="pub-title">
+            <span data-en>Woosuk University — Undergraduate Coursework in Life Sciences</span>
+            <span data-ko>우석대학교 — 생명과학 학부 과정 수학</span>
           </div>
-          <p class="item-desc" data-en>
-            Jincheon, Republic of Korea · GPA: <strong>4.37 / 4.50</strong>. Completed foundational life-science coursework, CHAMP Friends (4th Cohort), and 1.5 years of lab research assistance.
+          <p class="pub-detail" data-en>
+            GPA: <strong>4.37 / 4.50</strong> · Completed foundational biological sciences coursework and 1.5 years of empirical lab research.
           </p>
-          <p class="item-desc" data-ko>
-            평점 <strong>4.37 / 4.50</strong> · 생명과학 기초 전공 이수, CHAMP Friends 4기 서포터즈 활동 및 1년 6개월간 학부 연구보조 수행.
+          <p class="pub-detail" data-ko>
+            평점 <strong>4.37 / 4.50</strong> · 생명과학 기초 전공 이수 및 학부 연구실(MBCL) 장기 연구 활동 수행.
+          </p>
+        </div>
+        <div class="pub-side">
+          <div class="pub-venue">Mar 2020 – Feb 2026</div>
+          <div class="pub-subvenue">Jincheon, KR</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3-Column Honors, Service & Skills -->
+    <section id="awards">
+      <div class="section-head">
+        <h2>
+          <span data-en>Honors, Service &amp; Skills</span>
+          <span data-ko>수상 · 활동 · 기술 역량</span>
+        </h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-col">
+          <h4><span data-en>Honors &amp; Talks</span><span data-ko>수상 및 발표</span></h4>
+          <ul class="service-list">
+            <li>
+              <span class="star-note">⭐ Grand Prize</span>
+              <span data-en>Major-Related Extracurricular Essay Competition</span>
+              <span data-ko>전공연계 비교과 체험 수기 공모전 대상</span>
+              <span class="service-year">'21</span>
+            </li>
+            <li>
+              <span class="star-note">⭐ Grand Prize</span>
+              <span data-en>Self-Directed Learning Method Competition</span>
+              <span data-ko>자기주도학습법 경진대회 대상</span>
+              <span class="service-year">'21</span>
+            </li>
+            <li>
+              <strong data-en>Student Presenter</strong><strong data-ko>학생 발표자</strong>
+              <span data-en>3rd Extracurricular Outcomes Forum</span>
+              <span data-ko>제3회 전공연계 비교과 성과 포럼</span>
+              <span class="service-year">'21</span>
+            </li>
+          </ul>
+          <p class="service-legend">
+            <span class="star-note">⭐</span>
+            <span data-en>Top institutional distinction (Woosuk Univ.)</span>
+            <span data-ko>교내 공모전·경진대회 대상 (우석대학교)</span>
           </p>
         </div>
 
-        <div class="item">
-          <div class="item-header">
-            <span class="item-title">
-              <span data-en>Republic of Korea Air Force — Armed Forces CBRN Defense Command</span>
-              <span data-ko>대한민국 공군 — 국군화생방방호사령부 병역 필</span>
-            </span>
-            <span class="item-meta">Feb 2022 – Nov 2023</span>
-          </div>
-          <p class="item-desc" data-en>
-            Completed mandatory military service assigned to the Armed Forces CBRN Defense Command.
-          </p>
-          <p class="item-desc" data-ko>
-            국군화생방방호사령부에서 공군 복무를 마치고 만기 전역했습니다.
-          </p>
+        <div class="service-col">
+          <h4><span data-en>Leadership &amp; Service</span><span data-ko>대외 활동 및 병역</span></h4>
+          <ul class="service-list">
+            <li>
+              <strong data-en>ROK Air Force</strong><strong data-ko>대한민국 공군 만기 전역</strong>
+              <span data-en>Armed Forces CBRN Defense Command</span>
+              <span data-ko>국군화생방방호사령부 복무</span>
+              <span class="service-year">'22–'23</span>
+            </li>
+            <li>
+              <strong data-en>Science Camp TA</strong><strong data-ko>과학 캠프 조교 (TA)</strong>
+              <span data-en>Seojeon High School DNA Barcoding</span>
+              <span data-ko>서전고등학교 DNA 바코딩 실습 지도</span>
+              <span class="service-year">'21</span>
+            </li>
+            <li>
+              <strong>CHAMP Friends</strong>
+              <span data-en>4th Cohort Student Supporter</span>
+              <span data-ko>4기 학생 서포터즈 (우석대)</span>
+              <span class="service-year">'21</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="service-col">
+          <h4><span data-en>Technical Toolkit</span><span data-ko>기술 스택 및 도구</span></h4>
+          <ul class="service-list">
+            <li><strong>Languages:</strong> Korean, English</li>
+            <li><strong>Code &amp; Web:</strong> Python, SQL (MySQL), Flask, HTML/CSS</li>
+            <li><strong>Modeling:</strong> Industrial Statistics, Arena Simulation, Operations Research (LP/IP), ML Basics</li>
+            <li><strong>Workflow:</strong> Git, GitHub, Markdown, Obsidian, Excel Solver</li>
+          </ul>
         </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      <span>© 2026 Seo Jin Hahn · <a href="mailto:hanseojin129@gmail.com">hanseojin129@gmail.com</a></span>
-      <span>
-        <a href="./CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> ·
-        <a href="https://github.com/hanseojin1/hanseojin1.github.io" target="_blank" rel="noopener">Source</a>
-      </span>
-    </footer>
-  </div>
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Created by Seo Jin Hahn</div>
+      <div class="footer-center">
+        <a class="pub-pill" href="https://github.com/hanseojin1/hanseojin1.github.io" target="_blank" rel="noopener">GitHub</a>
+        <a class="pub-pill" href="./CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="pub-pill" href="mailto:hanseojin129@gmail.com">Email</a>
+      </div>
+      <div class="footer-right">Last Updated: Dec 2026</div>
+    </div>
+  </footer>
 
   <script>
+    // 1. Subtle animated golden wave header (DaEun Choi inspired)
+    (function initWave() {
+      const canvas = document.getElementById("waveCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let t = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = canvas.offsetWidth * dpr;
+        canvas.height = canvas.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        const w = canvas.offsetWidth;
+        const h = canvas.offsetHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Layer 1 (back wave)
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w, 0);
+        ctx.lineTo(w, h * 0.68);
+        for (let x = w; x >= 0; x -= 12) {
+          const y = h * 0.68 + Math.sin(x * 0.0055 + t * 0.7) * 14 + Math.cos(x * 0.003 - t * 0.4) * 8;
+          ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255, 198, 81, 0.34)";
+        ctx.fill();
+
+        // Layer 2 (front wave)
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w, 0);
+        ctx.lineTo(w, h * 0.58);
+        for (let x = w; x >= 0; x -= 12) {
+          const y = h * 0.58 + Math.sin(x * 0.0045 - t * 0.9 + 1.4) * 16;
+          ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255, 198, 81, 0.48)";
+        ctx.fill();
+
+        t += 0.014;
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      draw();
+    })();
+
+    // 2. Bilingual EN / 한국어 toggle with ?lang=ko URL sync
     function setLang(lang, updateUrl = true) {
       const normalized = lang === "ko" ? "ko" : "en";
       document.body.setAttribute("data-lang", normalized);
@@ -697,6 +1217,19 @@
       } catch (e) {}
       setLang("en", false);
     })();
+
+    // 3. Engineering & AI filter toggle
+    let engOnly = false;
+    function toggleEngFilter() {
+      engOnly = !engOnly;
+      const btn = document.getElementById("engFilterBtn");
+      btn.classList.toggle("active", engOnly);
+      btn.setAttribute("aria-pressed", String(engOnly));
+      document.querySelectorAll("#projects .pub-entry").forEach((el) => {
+        const isEng = el.getAttribute("data-category") === "eng";
+        el.classList.toggle("dimmed", engOnly && !isEng);
+      });
+    }
   </script>
 </body>
 </html>
