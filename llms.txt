@@ -1,10 +1,9 @@
-# Seo Jin Hahn (한서진)
+# Seo Jin Hahn
 
 > Undergraduate student in Industrial Engineering at the University of Suwon, South Korea. Research interests: Human-Computer Interaction (HCI), Human-Centered AI, Ergonomics, and Data Science.
 
 ## Links
-- Website (English): https://seojinhahn.vercel.app/
-- Website (Korean): https://seojinhahn.vercel.app/?lang=ko
+- Website: https://seojinhahn.vercel.app/
 - Curriculum Vitae (PDF): https://seojinhahn.vercel.app/CV.pdf
 - LinkedIn: https://www.linkedin.com/in/seojinhahn
 - GitHub: https://github.com/hanseojin1

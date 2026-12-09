@@ -4,33 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Seo Jin Hahn — HCI &amp; Human-Centered AI</title>
-  <meta name="description" content="Personal academic website of Seo Jin Hahn (한서진), exploring Human-Computer Interaction (HCI), Human-Centered AI, and Data Science." />
+  <meta name="description" content="Personal academic website of Seo Jin Hahn, exploring Human-Computer Interaction (HCI), Human-Centered AI, Ergonomics, and Data Science." />
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM-friendly summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body data-lang="en">
+<body>
   <!-- =======================================================
        Top Navigation
        ======================================================= -->
   <header class="site-header">
     <nav class="nav-inner">
-      <a class="brand" href="#about">
-        <span data-en>Seo Jin Hahn</span>
-        <span data-ko>한서진</span>
-      </a>
+      <a class="brand" href="#about">Seo Jin Hahn</a>
 
       <div class="nav-right">
         <div class="nav-links">
-          <a href="#news"><span data-en>News</span><span data-ko>소식</span></a>
-          <a href="#publications"><span data-en>Publications</span><span data-ko>논문</span></a>
-          <a href="#projects"><span data-en>Projects</span><span data-ko>프로젝트</span></a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
         </div>
 
         <div class="nav-controls">
-          <button type="button" class="control-btn" id="langToggleBtn" onclick="toggleLang()" title="Switch language">KR</button>
           <button type="button" class="control-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">
             <!-- Sun icon (shown in dark mode) -->
             <svg id="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -57,7 +53,6 @@
           <img src="./assets/profile.jpg" alt="Seo Jin Hahn" />
         </div>
 
-        <!-- CV · LinkedIn · GitHub · Email (각 사이트 공식 심볼 아이콘) -->
         <div class="social-grid">
           <a class="social-link" href="./CV.pdf" target="_blank" rel="noopener" title="Curriculum Vitae (PDF)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -94,35 +89,18 @@
       </div>
 
       <div class="bio-col">
-        <h1>
-          <span data-en>Seo Jin Hahn</span>
-          <span data-ko>한서진</span>
-        </h1>
-        <p class="bio-role">
-          <span data-en>Industrial Engineering, University of Suwon · South Korea</span>
-          <span data-ko>수원대학교 산업공학과 학부생 · 대한민국</span>
-        </p>
+        <h1>Seo Jin Hahn</h1>
+        <p class="bio-role">Industrial Engineering, University of Suwon · South Korea</p>
 
-        <p class="bio-text" data-en>
+        <p class="bio-text">
           I am an undergraduate student exploring how <strong>Human-Computer Interaction (HCI)</strong> and
           <strong>Human-Centered AI</strong> can make everyday tools more intuitive, trustworthy, and empowering.
         </p>
-        <p class="bio-text" data-en>
+        <p class="bio-text">
           Before transitioning into Industrial Engineering, I spent a year and a half conducting empirical field
           research in life sciences—an experience that shaped how I observe real-world contexts before designing
           systems. For my full background, please see my <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>,
           or feel free to reach out at <a href="mailto:hanseojin129@gmail.com">hanseojin129@gmail.com</a>.
-        </p>
-
-        <p class="bio-text" data-ko>
-          <strong>인간-컴퓨터 상호작용(HCI)</strong>과 <strong>인간 중심 인공지능(Human-Centered AI)</strong>이
-          일상 속 도구와 협업 경험을 어떻게 더 직관적이고 신뢰할 수 있게 바꿀 수 있는지 탐구하고 있습니다.
-        </p>
-        <p class="bio-text" data-ko>
-          산업공학으로 전공을 옮기기 전 생명과학 현장에서 1년 반 동안 실증 조사를 수행하며, 시스템을 설계하기 전에
-          먼저 사람과 현장 맥락을 관찰하는 습관을 길렀습니다. 전체 이력은
-          <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>에서 확인하실 수 있으며, 편하게
-          <a href="mailto:hanseojin129@gmail.com">hanseojin129@gmail.com</a>으로 연락해 주세요.
         </p>
 
         <div class="interest-line">
@@ -136,79 +114,56 @@
     </section>
 
     <!-- =======================================================
-         2. News (최신 소식이 생기면 맨 위에 <li> 하나씩 추가)
+         2. News (Add new items at the top of this list)
          ======================================================= -->
     <section id="news">
       <div class="section-header">
-        <h2>
-          <span data-en>News</span>
-          <span data-ko>News · 최근 소식</span>
-        </h2>
+        <h2>News</h2>
         <span class="section-sub">Timeline</span>
       </div>
 
       <ul class="news-list">
-        <!-- 새 소식 추가 시 아래 <li> 블록을 복사해 맨 위에 붙여넣으세요 -->
         <li class="news-item">
           <span class="news-date">2026.12</span>
-          <span class="news-body" data-en>
+          <span class="news-body">
             Launched my personal website and updated my <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>.
-          </span>
-          <span class="news-body" data-ko>
-            개인 웹사이트를 새로 열고 최신 <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>를 업데이트했습니다.
           </span>
         </li>
 
         <li class="news-item">
           <span class="news-date">2026.03</span>
-          <span class="news-body" data-en>
+          <span class="news-body">
             Transferred to the <strong>Department of Industrial Engineering</strong> at the University of Suwon.
-          </span>
-          <span class="news-body" data-ko>
-            <strong>수원대학교 산업공학과</strong>로 편입해 HCI·인간공학·데이터 분야 공부를 시작했습니다.
           </span>
         </li>
 
         <li class="news-item">
           <span class="news-date">2023.11</span>
-          <span class="news-body" data-en>
+          <span class="news-body">
             Honorably discharged from the <strong>5th Special Mission Unit, CBRN Special Mission Group</strong> (ROK Armed Forces CBRN Defense Command).
-          </span>
-          <span class="news-body" data-ko>
-            <strong>국군화생방방호사령부 화생방특수임무단 5특임대</strong>에서 만기 전역했습니다.
           </span>
         </li>
       </ul>
     </section>
 
     <!-- =======================================================
-         3. Publications (첫 논문이 나오면 주석 템플릿 해제 후 추가)
+         3. Publications
          ======================================================= -->
     <section id="publications">
       <div class="section-header">
-        <h2>
-          <span data-en>Publications</span>
-          <span data-ko>Publications · 논문</span>
-        </h2>
+        <h2>Publications</h2>
         <span class="section-sub">Upcoming</span>
       </div>
 
       <div class="empty-note">
-        <span data-en>
-          Currently exploring research problems in <strong>HCI &amp; Human-Centered AI</strong>. Manuscripts, posters,
-          and demos will be shared here as work progresses. Meanwhile, see my <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>
-          or <a href="#projects">Projects</a> below.
-        </span>
-        <span data-ko>
-          현재 <strong>HCI 및 인간 중심 AI</strong> 분야의 연구 주제를 탐색·준비하고 있습니다. 첫 논문과 포스터,
-          데모가 나오는 대로 이곳에 정리할 예정입니다. 이전 활동은 <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>와
-          아래 <a href="#projects">Projects</a>에서 확인하실 수 있습니다.
-        </span>
+        Currently exploring research problems in <strong>HCI &amp; Human-Centered AI</strong>. Manuscripts, posters,
+        and demos will be shared here as work progresses. Meanwhile, see my <a href="./CV.pdf" target="_blank" rel="noopener">CV</a>
+        or <a href="#projects">Projects</a> below.
       </div>
 
       <!--
         =======================================================
-        [추후 논문 추가 템플릿 — 논문이 나오면 위 .empty-note 를 지우고 아래 주석을 해제하세요]
+        [Publication Card Template — uncomment when your first paper is out]
         =======================================================
         <div class="project-list">
           <article class="project-card">
@@ -244,14 +199,11 @@
     </section>
 
     <!-- =======================================================
-         4. Projects (썸네일 슬롯 + 프로젝트 스토리 카드)
+         4. Projects
          ======================================================= -->
     <section id="projects">
       <div class="section-header">
-        <h2>
-          <span data-en>Projects</span>
-          <span data-ko>Projects · 프로젝트</span>
-        </h2>
+        <h2>Projects</h2>
         <span class="section-sub">Selected Work</span>
       </div>
 
@@ -259,9 +211,9 @@
         <!-- Project 1: Save the Bees -->
         <article class="project-card">
           <!--
-            [썸네일 교체 방법]
-            assets/save-the-bees.jpg 파일을 추가한 뒤 아래 내용을
-            <img src="./assets/save-the-bees.jpg" alt="Save the Bees project" /> 로 교체하세요.
+            To add a thumbnail image:
+            Save assets/save-the-bees.jpg and replace the contents below with:
+            <img src="./assets/save-the-bees.jpg" alt="Save the Bees project" />
           -->
           <div class="project-thumb">
             <span class="thumb-icon" aria-hidden="true">🐝</span>
@@ -271,20 +223,13 @@
           <div class="project-content">
             <div>
               <div class="project-top">
-                <h3 class="project-title">
-                  <span data-en>Save the Bees: Climate Change Project</span>
-                  <span data-ko>Save the Bees: 기후변화 대응 수분곤충 보전 프로젝트</span>
-                </h3>
+                <h3 class="project-title">Save the Bees: Climate Change Project</h3>
                 <span class="project-period">2020 – 2021</span>
               </div>
-              <p class="project-desc" data-en>
+              <p class="project-desc">
                 Long-term environmental conservation project at Woosuk University supporting pollinating insects and
                 local ecological habitats. Shared project outcomes as a student presenter at the 3rd Forum on
                 Major-Related Extracurricular Programs (Feb 2021).
-              </p>
-              <p class="project-desc" data-ko>
-                우석대학교에서 수분곤충과 지역 생태 서식지 보전을 주제로 수행한 장기 프로젝트입니다.
-                제3회 전공연계 비교과 프로그램 성과 공유 포럼(2021.02)에서 학생 발표자로 활동과 결과를 공유했습니다.
               </p>
             </div>
 
@@ -302,7 +247,7 @@
 
         <!--
           =======================================================
-          [새 프로젝트 추가 템플릿 — HCI/AI 프로젝트가 생기면 복사해서 위에 추가하세요]
+          [New Project Template — duplicate and customize for upcoming HCI/AI work]
           =======================================================
           <article class="project-card">
             <div class="project-thumb">
