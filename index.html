@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seo Jin Hahn — HCI &amp; Human-Centered AI</title>
+  <meta name="description" content="Academic homepage of Seo Jin Hahn, undergraduate student in Industrial Engineering exploring Human-Computer Interaction (HCI), Human-Centered AI, and Data Science." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --text: #1a202c;
+      --muted: #52606d;
+      --border: #e4e7eb;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --max-w: 820px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    header {
+      margin-bottom: 48px;
+    }
+
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .bio {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .pill-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      opacity: 1;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Project / Experience list */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .item-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .item-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 32px 18px 56px;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <span class="nav-brand">Seo Jin Hahn</span>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="https://github.com/hanseojin1" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <!-- Header / About -->
+    <header>
+      <h1>Seo Jin Hahn</h1>
+      <p class="subtitle">Undergraduate Student in Industrial Engineering · University of Suwon, South Korea</p>
+      <p class="bio">
+        I am an undergraduate student in the Department of Industrial Engineering at the University of Suwon.
+        My research interests lie at the intersection of <strong>Human-Computer Interaction (HCI)</strong>,
+        <strong>Human-Centered AI</strong>, <strong>Ergonomics</strong>, and <strong>Data Science</strong>.
+        Building on an interdisciplinary background in empirical life-science field research and quantitative
+        engineering modeling, I am interested in how interactive systems and AI agents can augment human
+        performance, trust, and everyday workflows.
+      </p>
+      <div class="pill-links">
+        <a class="pill-link" href="https://github.com/hanseojin1" target="_blank" rel="noopener">GitHub (@hanseojin1)</a>
+        <!-- Replace with your academic email, LinkedIn, Google Scholar, or CV.pdf when ready -->
+        <a class="pill-link" href="#projects">Selected Projects</a>
+        <a class="pill-link" href="#education">Background</a>
+      </div>
+    </header>
+
+    <!-- Research Interests -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <div class="interests-grid">
+        <div class="card">
+          <h3>Human-Centered AI</h3>
+          <p>Human-AI collaboration, calibration of trust and control, and interactive AI tools grounded in real user workflows.</p>
+        </div>
+        <div class="card">
+          <h3>HCI &amp; Spatial Interaction</h3>
+          <p>Usability evaluation, controlled user studies, and interface design across everyday digital and XR/physical environments.</p>
+        </div>
+        <div class="card">
+          <h3>Quantitative Modeling &amp; Ergonomics</h3>
+          <p>Applied statistics, cognitive/physical workload analysis, discrete-event simulation, and optimization modeling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects & Coursework -->
+    <section id="projects">
+      <h2>Selected Projects &amp; Technical Work</h2>
+      <div class="item-list">
+        <article class="item">
+          <div class="item-header">
+            <span class="item-title">Handwriting Image Classification Experiment</span>
+            <span class="item-meta">2026 · Machine Learning Project</span>
+          </div>
+          <p class="item-desc">
+            Designed and evaluated a Python-based handwritten character classification pipeline, comparing preprocessing choices, model generalization, and error patterns.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Data Analysis</span>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-header">
+            <span class="item-title">Flask &amp; MySQL Full-Stack Web Application</span>
+            <span class="item-meta">2026 · Computer Programming (A+)</span>
+          </div>
+          <p class="item-desc">
+            Built a relational database-backed web application using Python Flask and MySQL, covering schema design, CRUD routing, and user-facing form workflows.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Web Prototyping</span>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-header">
+            <span class="item-title">Queueing Simulation &amp; Operations Research Modeling</span>
+            <span class="item-meta">2026 · Simulation &amp; Management Engineering</span>
+          </div>
+          <p class="item-desc">
+            Modeled pharmacy service queues in Arena to diagnose waiting-time bottlenecks, alongside linear/integer programming models for production planning, network flow, and critical-path scheduling.
+          </p>
+          <div class="tags">
+            <span class="tag">Arena Simulation</span>
+            <span class="tag">Optimization (LP/IP)</span>
+            <span class="tag">Systems Analysis</span>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-header">
+            <span class="item-title">Intertidal Ecological Field Survey &amp; Specimen Curation</span>
+            <span class="item-meta">2020–2021 · Undergraduate Researcher (MBCL)</span>
+          </div>
+          <p class="item-desc">
+            Participated in national park marine resource surveys (quadrat sampling, cnidarian specimen documentation, and MBRIS database curation) over 1.5 years of empirical lab work.
+          </p>
+          <div class="tags">
+            <span class="tag">Empirical Research</span>
+            <span class="tag">Field Observation</span>
+            <span class="tag">Database Curation</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education & Experience -->
+    <section id="education">
+      <h2>Education &amp; Experience</h2>
+      <div class="item-list">
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">University of Suwon — B.S. in Industrial Engineering</span>
+            <span class="item-meta">2026 – Present</span>
+          </div>
+          <p class="item-desc">
+            Transfer student focusing on HCI, ergonomics, applied industrial statistics, optimization, and software prototyping (First-semester GPA: 4.17 / 4.50).
+          </p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Woosuk University — Department of Life Sciences &amp; MBCL</span>
+            <span class="item-meta">2020 – 2021</span>
+          </div>
+          <p class="item-desc">
+            Completed foundational biological sciences coursework and 1.5 years of undergraduate research assistance in marine biology field surveys and specimen documentation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Seo Jin Hahn</span>
+      <span>Hosted on GitHub Pages · <a href="https://github.com/hanseojin1/hanseojin1.github.io" target="_blank" rel="noopener">Source</a></span>
+    </footer>
+  </div>
+</body>
+</html>
