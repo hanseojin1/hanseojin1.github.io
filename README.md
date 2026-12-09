@@ -1,12 +1,13 @@
 # hanseojin1.github.io
 
-Personal academic homepage and research portfolio of **Seo Jin Hahn** (Industrial Engineering, University of Suwon).
+Bilingual (**English / 한국어**) personal academic homepage and research portfolio of **Seo Jin Hahn** (Industrial Engineering, University of Suwon).
 
-- **Live Site:** https://hanseojin1.github.io
-- **Built with:** Clean, zero-dependency static HTML & CSS hosted on GitHub Pages.
+- **Live Site (English):** https://hanseojin1.github.io
+- **Live Site (한국어):** https://hanseojin1.github.io/?lang=ko
+- **CV (PDF):** https://hanseojin1.github.io/CV.pdf
+- **Contact:** hanseojin129@gmail.com
 
-## How to Update
+## Files
 
-1. Edit `index.html` directly on GitHub or locally via Git.
-2. Add your `CV.pdf`, Google Scholar, LinkedIn, or email link inside the header links block.
-3. Commit and push to `main` — GitHub Pages automatically deploys updates within ~1 minute.
+- `index.html` — Responsive static portfolio with instant `EN / 한국어` switcher (`?lang=ko` supported)
+- `CV.pdf` — Academic Curriculum Vitae
