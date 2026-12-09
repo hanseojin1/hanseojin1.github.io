@@ -11,7 +11,7 @@ Editorial-minimal English academic website with Light/Dark mode, automatically d
 
 ```text
 hanseojin1.github.io/
-├── index.html      # About · News · Publications · Projects
+├── index.html      # About, News, Publications, Projects
 ├── style.css       # Editorial-minimal light/dark theme variables
 ├── script.js       # Light/Dark mode toggle
 ├── assets/         # Profile photo & project/paper thumbnails
