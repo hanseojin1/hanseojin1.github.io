@@ -3,29 +3,27 @@
 > Undergraduate student in Industrial Engineering at the University of Suwon, South Korea. Research interests: Human-Computer Interaction (HCI), Human-Centered AI, Ergonomics, and Data Science.
 
 ## Links
-- Website (English): https://hanseojin1.github.io/
-- Website (Korean): https://hanseojin1.github.io/?lang=ko
-- Curriculum Vitae (PDF): https://hanseojin1.github.io/CV.pdf
+- Website (English): https://seojinhahn.vercel.app/
+- Website (Korean): https://seojinhahn.vercel.app/?lang=ko
+- Curriculum Vitae (PDF): https://seojinhahn.vercel.app/CV.pdf
+- LinkedIn: https://www.linkedin.com/in/seojinhahn
 - GitHub: https://github.com/hanseojin1
 - Email: hanseojin129@gmail.com
 
 ## Education
-- University of Suwon (Mar 2026 – Present): B.S. in Industrial Engineering (Transfer Student), GPA 4.17 / 4.50
-- Woosuk University (Mar 2020 – Feb 2026): Undergraduate Coursework in Life Sciences, GPA 4.37 / 4.50
+- University of Suwon (Mar 2026 – Present): B.S. in Industrial Engineering (Transfer Student)
+- Woosuk University (Mar 2020 – Feb 2026): Undergraduate Coursework in Life Sciences
 
 ## Research & Teaching Experience
-- Undergraduate Research Assistant, Cnidaria Bioresources Bank of Korea (Jul 2020 – Dec 2021, Advisor: Prof. Sung-jin Hwang, Woosuk University): 1.5-year national marine bioresource collection, intertidal ecological field survey, specimen preservation, and database curation.
+- Undergraduate Research Assistant, Cnidaria Bioresources Bank of Korea (Jul 2020 – Dec 2021, Advisor: Prof. Sung-jin Hwang, Woosuk University): 1.5-year national marine bioresource collection, intertidal field survey, and specimen preservation project.
 - Teaching Assistant, Seojeon High School Science Camp (Aug & Dec 2021): DNA Barcoding (Insect Species Identification) lab instruction.
 - Student Presenter, 3rd Forum on the Outcomes of Major-Related Extracurricular Programs (Feb 2021): Presented "Save the Bees: Climate Change Project".
 
-## Selected Technical Projects
-- Handwriting Image Classification Experiment (2026, Python / Machine Learning)
-- Flask & MySQL Full-Stack Web Application (2026, Computer Programming 1, A+)
-- Queueing Simulation & Operations Research Modeling (2026, Arena Simulation A+, LP/IP Optimization, CPM)
-- Save the Bees: Climate Change Project (2020–2021, Woosuk University)
+## Selected Projects
+- Save the Bees: Climate Change Project (Jun 2020 – Dec 2021, Woosuk University)
 
-## Honors & Service
+## Awards & Service
 - Grand Prize, Major-Related Extracurricular Program Experience Essay Competition, Woosuk University (Sep 2021)
 - Grand Prize, Self-Directed Learning Method Competition, Woosuk University (Jul 2021)
 - CHAMP Friends 4th Cohort Student Supporter, Woosuk University (Apr – Jun 2021)
-- Republic of Korea Air Force, Armed Forces CBRN Defense Command (Feb 2022 – Nov 2023)
+- Mandatory Military Service, Republic of Korea Air Force — 5th Special Mission Unit, CBRN Special Mission Group, ROK Armed Forces CBRN Defense Command (Feb 2022 – Nov 2023)

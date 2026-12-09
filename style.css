@@ -1,0 +1,627 @@
+/* =========================================================
+   Seo Jin Hahn — Editorial Minimal Academic Website
+   색상이나 폰트를 바꾸고 싶을 때 아래 :root 변수만 수정하면
+   전체 사이트(라이트/다크 모드)에 한 번에 반영됩니다.
+   ========================================================= */
+
+:root {
+  /* Light Mode (Warm Editorial Off-White) */
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-subtle: #f2f0ea;
+  --text: #161615;
+  --text-secondary: #4a4945;
+  --text-muted: #76746e;
+  --border: #e5e2da;
+  --border-strong: #cfc9bc;
+  --accent: #1d4e5f;        /* 차분한 에디토리얼 딥 틸(Teal) — 원하는 색으로 변경 가능 */
+  --accent-soft: rgba(29, 78, 95, 0.09);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 18, 0.04);
+  --shadow-hover: 0 8px 24px rgba(20, 20, 18, 0.07);
+  --max-w: 820px;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode (Warm Editorial Charcoal) */
+  --bg: #111110;
+  --surface: #191917;
+  --surface-subtle: #22221f;
+  --text: #f3f1ec;
+  --text-secondary: #c4c1b8;
+  --text-muted: #8e8b82;
+  --border: #2a2926;
+  --border-strong: #3d3b36;
+  --accent: #7ec4cf;
+  --accent-soft: rgba(126, 196, 207, 0.13);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body[data-lang="ko"] {
+  word-break: keep-all;
+}
+
+body[data-lang="en"] [data-ko] { display: none !important; }
+body[data-lang="ko"] [data-en] { display: none !important; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.78;
+}
+
+/* =========================================================
+   Top Navigation
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  width: 90%;
+  margin: 0 auto;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  font-family: "Newsreader", "Source Serif 4", "Noto Serif KR", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.brand:hover {
+  opacity: 1;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.control-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.theme-btn {
+  width: 30px;
+  padding: 0;
+}
+
+.theme-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================================
+   Main Layout
+   ========================================================= */
+.container {
+  max-width: var(--max-w);
+  width: 90%;
+  margin: 0 auto;
+  padding: 58px 0 84px;
+}
+
+/* =========================================================
+   Hero / Profile Section
+   ========================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  gap: 44px;
+  align-items: start;
+  margin-bottom: 68px;
+}
+
+.profile-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* 프로필 사진 프레임 */
+.avatar-frame {
+  width: 184px;
+  height: 214px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  display: block;
+}
+
+.avatar-placeholder {
+  text-align: center;
+  padding: 16px;
+}
+
+.avatar-initials {
+  font-family: "Newsreader", "Source Serif 4", Georgia, serif;
+  font-size: 2.35rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.avatar-hint {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* 프로필 아래 각 사이트 브랜드 아이콘 행 */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 184px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.social-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.social-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* Hero Bio */
+.bio-col h1 {
+  font-family: "Newsreader", "Source Serif 4", "Noto Serif KR", Georgia, serif;
+  font-size: 2.45rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.bio-role {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.bio-text {
+  font-size: 0.97rem;
+  color: var(--text-secondary);
+  margin-bottom: 13px;
+}
+
+.bio-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bio-text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.interest-line {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.interest-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.interest-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* =========================================================
+   Sections Common
+   ========================================================= */
+section {
+  margin-bottom: 64px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header h2 {
+  font-family: "Newsreader", "Source Serif 4", "Noto Serif KR", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.section-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   News Timeline
+   ========================================================= */
+.news-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  font-size: 0.94rem;
+}
+
+.news-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-body {
+  color: var(--text-secondary);
+}
+
+.news-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* =========================================================
+   Publications (Clean Placeholder + Ready Card Styles)
+   ========================================================= */
+.empty-note {
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.empty-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================================================
+   Projects (Thumbnail Slot + Editorial Card)
+   ========================================================= */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+/* 16:10 썸네일 슬롯 (추후 이미지/GIF 넣으면 자동 크롭) */
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  text-align: center;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.thumb-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.project-title {
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.38;
+}
+
+.project-period {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.project-desc {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.link-row {
+  display: flex;
+  gap: 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0 42px;
+}
+
+.footer-inner {
+  max-width: var(--max-w);
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 14px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+/* =========================================================
+   Responsive (Mobile)
+   ========================================================= */
+@media (max-width: 720px) {
+  .container {
+    padding: 36px 0 64px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .profile-col {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .avatar-frame {
+    width: 110px;
+    height: 128px;
+  }
+  .social-grid {
+    width: auto;
+    flex: 1;
+    min-width: 190px;
+  }
+  .bio-col h1 {
+    font-size: 2rem;
+  }
+  .project-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .news-item {
+    grid-template-columns: 68px 1fr;
+    gap: 12px;
+  }
+}
